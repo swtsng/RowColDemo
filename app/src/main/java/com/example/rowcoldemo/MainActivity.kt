@@ -21,6 +21,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.LastBaseline
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,12 +42,20 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
     Column(modifier) {
-        Row(
-            modifier = modifier.height(300.dp)
-        ) {
-            TextCell("1", Modifier.align(Alignment.Top))
-            TextCell("2", Modifier.align(Alignment.CenterVertically))
-            TextCell("3", Modifier.align(Alignment.Bottom))
+        Row {
+            Text(
+                text = "Large Text\n\nMore Text",
+                modifier = Modifier.alignBy(LastBaseline),
+                fontSize = 40.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                text = "Small Text",
+                modifier = Modifier.alignByBaseline(),
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }
